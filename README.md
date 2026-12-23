@@ -23,12 +23,12 @@ The code is in a private repository, so this page shows what is inside.
 | Testing | 600+ unit tests, a 1,300-check smoke suite, GitHub Actions |
 
 ```mermaid
-flowchart LR
+flowchart TD
     P[Player's browser] <--> A[FastAPI server]
-    A <--> D[(SQLite)]
-    D -->|nightly| B[Encrypted backups]
     W[Watchdog] -->|checks| A
     W -->|alerts| M[My phone]
+    A <--> D[(SQLite)]
+    D -->|nightly| B[Encrypted backups]
 ```
 
 ## Problems I had to solve
